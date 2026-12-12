@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f8f6">
+<title>YES DRY | ผู้ช่วยวางแผนตากผ้า</title>
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#193329;--muted:#718078;--line:#e3ebe6;--green:#16764e;--green2:#e5f4eb;--blue:#eaf4fb;--amber:#fff4dc;--red:#fff0ed;--shadow:0 12px 35px rgba(28,66,48,.07)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#e7f4ec 0,transparent 30%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:26px 18px 44px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#188052,#0c5738);color:white;display:grid;place-items:center;font-size:25px;box-shadow:0 8px 18px #16764e33}
+h1{font-size:23px;margin:0;letter-spacing:.3px}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.pill{border-radius:99px;padding:7px 11px;background:var(--green2);color:var(--green);font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-top:14px}
+.hero{background:linear-gradient(135deg,#e9f6ee,#f9fcfa);position:relative;overflow:hidden}.hero:after{content:"☀";position:absolute;right:20px;top:12px;font-size:90px;opacity:.08}
+.label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.2px}.place{font-size:17px;font-weight:750;margin-top:7px}
+.current{display:flex;align-items:center;justify-content:space-between;margin:20px 0}.temp{font-size:58px;font-weight:800;line-height:1;letter-spacing:-2px}.condition{font-size:13px;color:var(--muted);margin-top:8px}.weathericon{font-size:54px;margin-right:28px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{padding:12px;border:1px solid #deebe2;border-radius:14px;background:#ffffffc9}.metric span{display:block;font-size:11px;color:var(--muted)}.metric b{display:block;font-size:20px;margin-top:5px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.sectionhead h2,.sectionhead h3{font-size:16px;margin:0}
+h2{font-size:20px;margin:12px 0 7px}.muted,.small{color:var(--muted)}.small{font-size:12px;line-height:1.55}
+button,input,select{font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:white;color:var(--ink);min-width:0}
+button{cursor:pointer;font-weight:650;transition:.15s}button:hover{transform:translateY(-1px)}button.primary{background:var(--green);border-color:var(--green);color:white}button.soft{background:var(--green2);border-color:#cce5d5;color:var(--green)}
+.locationrow{display:grid;grid-template-columns:1fr auto auto;gap:8px}.coords{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.locationlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+a{color:var(--green);font-size:12px;font-weight:650;text-decoration:none}.note{font-size:11px;line-height:1.55;color:var(--muted);margin-top:10px}
+.status{display:inline-flex;align-items:center;border-radius:99px;padding:7px 11px;background:var(--green2);color:var(--green);font-size:12px;font-weight:750}.warn{background:var(--amber)!important;color:#91670b!important}.bad{background:var(--red)!important;color:#a33e31!important}
+.score{font-size:42px;font-weight:800;margin-top:12px;letter-spacing:-1px}.score small{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}
+.advice{font-size:13px;line-height:1.7;color:#506158;margin-top:8px}
+.fabricgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.fabric{border:1px solid var(--line);border-radius:15px;padding:12px 8px;text-align:center;background:#fff;cursor:pointer}.fabric.active{border:2px solid var(--green);background:#f0f8f3;padding:11px 7px}.fabric .emoji{font-size:27px}.fabric b{display:block;font-size:13px;margin-top:5px}.fabric span{font-size:11px;color:var(--muted)}
+.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.result{background:#f6faf7;border:1px solid #e5eee8;border-radius:14px;padding:13px}.result span{display:block;color:var(--muted);font-size:11px}.result b{display:block;font-size:19px;margin-top:5px}
+.timeline{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 8px}.hour{min-width:82px;text-align:center;padding:11px 8px;border:1px solid var(--line);border-radius:14px;background:#fff}.hour .t,.hour .rain{font-size:11px;color:var(--muted)}.hour .ico{font-size:23px;margin:8px 0}.hour b{font-size:16px}.hour .rain{color:#4386a7;margin-top:5px}
+.alertbox{border-radius:15px;padding:14px;background:var(--amber);font-size:13px;line-height:1.7;margin-top:12px}.alertbox.safe{background:var(--green2)}.alertbox.danger{background:var(--red)}
+footer{text-align:center;font-size:11px;color:var(--muted);line-height:1.7;margin-top:22px}
+@media(max-width:720px){main{padding:17px 12px 32px}.grid{grid-template-columns:1fr}.card{padding:16px}.locationrow{grid-template-columns:1fr 1fr}.locationrow input{grid-column:1/-1}.temp{font-size:51px}.metrics{gap:6px}.metric{padding:10px 8px}.metric b{font-size:17px}.fabricgrid{gap:6px}.fabric{padding:10px 5px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><div class="logo">☀</div><div><h1>YES DRY</h1><div class="sub">ผู้ช่วยวางแผนตากผ้าและเตือนก่อนฝนตก</div></div></div><span class="pill">SMART LAUNDRY WEATHER</span></header>
+
+<section class="card">
+ <div class="sectionhead"><h3>📍 ระบุตำแหน่งที่ต้องการตากผ้า</h3><span class="small">พิกัด Google Maps</span></div>
+ <div class="locationrow"><input id="mapInput" placeholder="วางลิงก์ Google Maps หรือพิกัด เช่น 19.1664, 99.9019"><button id="parseMap" class="soft">ใช้พิกัดนี้</button><button id="useGPS" class="primary">ตำแหน่งปัจจุบัน</button></div>
+ <div class="coords"><input id="lat" type="number" step="any" placeholder="Latitude (ละติจูด)"><input id="lon" type="number" step="any" placeholder="Longitude (ลองจิจูด)"></div>
+ <div class="locationlinks"><a id="openMap" href="https://www.google.com/maps" target="_blank" rel="noopener">เปิด Google Maps เพื่อเลือกพิกัด ↗</a><span class="small" id="locationState">ยังไม่ได้ระบุตำแหน่ง</span></div>
+ <div class="note">วิธีใช้: เปิด Google Maps แตะค้างบริเวณบ้านเพื่อปักหมุด แล้วคัดลอกพิกัดหรือลิงก์มาวางด้านบน หรือกด “ตำแหน่งปัจจุบัน” และอนุญาตการเข้าถึงตำแหน่ง</div>
+</section>
+
+<div class="grid">
+ <section class="card hero"><div class="label">สภาพอากาศปัจจุบัน</div><div class="place" id="place">กรุณาระบุตำแหน่ง</div>
+  <div class="current"><div><div class="temp" id="temp">--°</div><div class="condition" id="condition">รอข้อมูลสภาพอากาศ</div></div><div class="weathericon" id="icon">⛅</div></div>
+  <div class="metrics"><div class="metric"><span>ความชื้น</span><b id="humidity">--%</b></div><div class="metric"><span>โอกาสฝน</span><b id="rain">--%</b></div><div class="metric"><span>ความเร็วลม</span><b id="wind">-- km/h</b></div></div>
+  <div class="note" id="updated">ข้อมูลพยากรณ์จาก Open-Meteo</div>
+ </section>
+ <section class="card"><div class="label">ภาพรวมการตากผ้า</div><div style="margin-top:13px"><span class="status" id="status">รอข้อมูล</span></div><h2 id="adviceTitle">ระบุตำแหน่งเพื่อเริ่มวิเคราะห์</h2><div class="advice" id="adviceText">ระบบจะประเมินอากาศ ความชื้น ลม และฝนในพื้นที่ของคุณ</div><div class="score" id="score">--<small>/ 100 คะแนน</small></div><div class="small">คะแนนความเหมาะสมในการตากผ้า</div></section>
+</div>
+
+<section class="card"><div class="sectionhead"><h3>👕 เลือกชนิดผ้าที่ต้องการตาก</h3><span class="small">เลือกเพื่อคำนวณเวลาแห้ง</span></div>
+ <div class="fabricgrid">
+  <button class="fabric active" data-fabric="tee"><div class="emoji">👕</div><b>เสื้อยืด</b><span>ผ้าฝ้ายทั่วไป</span></button>
+  <button class="fabric" data-fabric="sport"><div class="emoji">🏃</div><b>เสื้อกีฬา</b><span>ผ้าใยสังเคราะห์</span></button>
+  <button class="fabric" data-fabric="jeans"><div class="emoji">👖</div><b>กางเกงยีนส์</b><span>ผ้าหนา</span></button>
+ </div>
+ <div class="resultgrid"><div class="result"><span>เวลาแห้งโดยประมาณ</span><b id="dryDuration">รอข้อมูล</b></div><div class="result"><span>คาดว่าจะแห้งประมาณ</span><b id="dryAt">--:-- น.</b></div></div>
+ <div class="alertbox safe" id="dryAdvice">เลือกตำแหน่งเพื่อประเมินระยะเวลาแห้งของผ้า</div>
+</section>
+
+<section class="card"><div class="sectionhead"><h3>🌧️ ควรเก็บผ้าก่อนฝนตกเมื่อไหร่?</h3><span class="small">ตรวจสอบล่วงหน้า 48 ชั่วโมง</span></div>
+ <div class="alertbox" id="pickupAdvice">กำลังรอข้อมูลพยากรณ์อากาศ</div>
+ <div class="small" style="margin-top:9px">ระบบแนะนำให้เก็บผ้าก่อนช่วงฝนที่คาดการณ์อย่างน้อย 30 นาที เพื่อเผื่อเวลาในการเก็บผ้า ทั้งนี้พยากรณ์อาจเปลี่ยนแปลงได้</div>
+</section>
+
+<section class="card"><div class="sectionhead"><h3>🕒 พยากรณ์อากาศรายชั่วโมง</h3><span class="small">24 ชั่วโมงข้างหน้า</span></div><div class="timeline" id="hours">รอข้อมูล...</div></section>
+<section class="card"><div class="sectionhead"><h3>🔔 แจ้งเตือนก่อนฝนตก</h3><button id="enableNotify" class="primary">เปิดการแจ้งเตือน</button></div><div class="small" id="notifyState">อนุญาตให้เว็บไซต์ส่งการแจ้งเตือน และเปิดหน้าเว็บค้างไว้เพื่อรับการแจ้งเตือน</div></section>
+<footer>ข้อมูลอากาศจาก Open-Meteo · ระบุตำแหน่งด้วย GPS หรือพิกัดจาก Google Maps<br>เวลาที่ผ้าแห้งเป็นค่าประมาณจากสภาพอากาศและชนิดผ้า ไม่ใช่การรับประกันว่าผ้าจะแห้งสนิท</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const codes={0:["ท้องฟ้าแจ่มใส","☀️"],1:["แดดออกเป็นส่วนใหญ่","🌤️"],2:["มีเมฆบางส่วน","⛅"],3:["มีเมฆมาก","☁️"],45:["หมอก","🌫️"],48:["หมอกลงจัด","🌫️"],51:["ฝนปรอยเล็กน้อย","🌦️"],53:["ฝนปรอย","🌦️"],55:["ฝนปรอยหนัก","🌧️"],61:["ฝนเล็กน้อย","🌦️"],63:["ฝนปานกลาง","🌧️"],65:["ฝนตกหนัก","🌧️"],80:["ฝนตกเป็นช่วง","🌦️"],81:["ฝนตกเป็นช่วง","🌧️"],82:["ฝนตกหนักเป็นช่วง","⛈️"],95:["พายุฝนฟ้าคะนอง","⛈️"],96:["พายุฝนฟ้าคะนอง","⛈️"],99:["พายุฝนฟ้าคะนอง","⛈️"]};
+const wx=c=>codes[c]||["สภาพอากาศแปรปรวน","🌥️"];
+const fabrics={tee:{name:"เสื้อยืด",base:4.0},sport:{name:"เสื้อกีฬา",base:2.0},jeans:{name:"กางเกงยีนส์",base:7.0}};
+let forecast=null,current=null,latitude=null,longitude=null,placeName="ตำแหน่งที่เลือก",selectedFabric="tee",lastAlert="";
+const rainCodes=[51,53,55,61,63,65,80,81,82,95,96,99];
+
+function setLocation(lat,lon,label){
+ latitude=Number(lat);longitude=Number(lon);placeName=label||"พิกัดที่เลือก";
+ $("lat").value=latitude.toFixed(5);$("lon").value=longitude.toFixed(5);
+ $("locationState").textContent=`${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+ $("openMap").href=`https://www.google.com/maps?q=${latitude},${longitude}`;
+ $("place").textContent=placeName;
+ loadWeather().catch(e=>alert("โหลดข้อมูลอากาศไม่สำเร็จ: "+e.message));
+}
+function parseCoordinates(text){
+ let s=text.trim(),m;
+ m=s.match(/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);
+ if(!m)m=s.match(/[?&](?:q|query|ll)=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/);
+ if(!m)m=s.match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
+ if(!m)return null;let lat=Number(m[1]),lon=Number(m[2]);
+ return lat>=-90&&lat<=90&&lon>=-180&&lon<=180?[lat,lon]:null;
+}
+$("parseMap").onclick=()=>{let raw=$("mapInput").value.trim()||`${$("lat").value},${$("lon").value}`,p=parseCoordinates(raw);if(!p){alert("ไม่พบพิกัด กรุณาวางลิงก์ Google Maps ที่มีตัวเลขพิกัด หรือกรอก Latitude, Longitude");return}setLocation(p[0],p[1],"ตำแหน่งจาก Google Maps")};
+$("useGPS").onclick=()=>{if(!navigator.geolocation){alert("เบราว์เซอร์ไม่รองรับการระบุตำแหน่ง");return}$("locationState").textContent="กำลังค้นหาตำแหน่ง...";navigator.geolocation.getCurrentPosition(pos=>setLocation(pos.coords.latitude,pos.coords.longitude,"ตำแหน่งปัจจุบันของคุณ"),err=>{alert("ไม่สามารถอ่านตำแหน่งได้ กรุณาอนุญาต Location หรือกรอกพิกัดเอง");$("locationState").textContent="ไม่สามารถระบุตำแหน่งได้"},{enableHighAccuracy:true,timeout:15000})};
+$("lat").addEventListener("change",()=>{if($("lat").value&&$("lon").value)setLocation($("lat").value,$("lon").value,"พิกัดที่กรอก")});
+$("lon").addEventListener("change",()=>{if($("lat").value&&$("lon").value)setLocation($("lat").value,$("lon").value,"พิกัดที่กรอก")});
+
+function scoreAt(h,r,w,c){let s=100-Math.max(0,h-40)*.8-r*.9-(w<3?12:w>30?7:0)-(rainCodes.includes(c)?25:0);return Math.max(0,Math.min(100,Math.round(s)))}
+function hourDryFactor(i){
+ const h=forecast.relative_humidity_2m[i]??current.relative_humidity_2m;
+ const t=forecast.temperature_2m[i]??current.temperature_2m;
+ const w=forecast.wind_speed_10m[i]??current.wind_speed_10m;
+ const r=forecast.precipitation_probability[i]??0;
+ const c=forecast.weather_code[i]??0;
+ const cloud=forecast.cloud_cover?.[i]??50;
+ if(r>=55||rainCodes.includes(c))return 0;
+ let factor=1;
+ factor*=Math.max(.18,Math.min(1.25,(100-h)/48));
+ factor*=Math.max(.45,Math.min(1.2,(t+5)/30));
+ factor*=Math.max(.55,Math.min(1.35,.55+w/16));
+ factor*=Math.max(.55,1-cloud/180);
+ if(r>=30)factor*=.65;
+ return Math.max(.08,Math.min(1.35,factor));
+}
+function estimateDrying(){
+ if(!forecast)return;
+ const now=new Date(),base=fabrics[selectedFabric].base;
+ let remaining=base,finish=null,usable=0;
+ for(let i=0;i<forecast.time.length;i++){
+  const start=new Date(forecast.time[i]),end=new Date(start.getTime()+3600000);
+  if(end<=now)continue;
+  const fraction=Math.max(0,Math.min(1,(end-now)/3600000));
+  const f=hourDryFactor(i)*fraction;remaining-=f;usable+=f;
+  if(remaining<=0){finish=new Date(end.getTime()-(Math.max(0,-remaining)/Math.max(f,.01))*3600000);break}
+ }
+ if(finish){
+  const mins=Math.max(1,Math.round((finish-now)/60000));
+  $("dryDuration").textContent=mins<60?`${mins} นาที`:`${Math.floor(mins/60)} ชม. ${mins%60} นาที`;
+  $("dryAt").textContent=finish.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})+" น.";
+  $("dryAdvice").className="alertbox safe";
+  $("dryAdvice").textContent=`หากเริ่มตากตอนนี้ ${fabrics[selectedFabric].name} คาดว่าจะใช้เวลาประมาณ ${$("dryDuration").textContent} และแห้งราว ${$("dryAt").textContent} ควรตากให้ผ้าไม่ซ้อนกันและมีลมผ่าน`;
+ }else{
+  $("dryDuration").textContent="เกินช่วงพยากรณ์";
+  $("dryAt").textContent="ยังประเมินไม่ได้";
+  $("dryAdvice").className="alertbox danger";
+  $("dryAdvice").textContent="จากข้อมูล 48 ชั่วโมงข้างหน้า ยังไม่พบช่วงสภาพอากาศที่ช่วยให้ผ้าแห้งครบตามเวลาประมาณการ แนะนำตากใต้หลังคาที่มีลมผ่านหรือใช้เครื่องอบ";
+ }
+}
+function findRain(){
+ const now=new Date();let idx=-1;
+ for(let i=0;i<forecast.time.length;i++){
+  if(new Date(forecast.time[i])<=now)continue;
+  const p=forecast.precipitation_probability[i]??0,mm=forecast.precipitation?.[i]??0,c=forecast.weather_code[i]??0;
+  if(p>=50||mm>=0.5||rainCodes.includes(c)){idx=i;break}
+ }
+ if(idx<0){$("pickupAdvice").className="alertbox safe";$("pickupAdvice").textContent="ยังไม่พบสัญญาณฝนที่เข้าเกณฑ์ในช่วงพยากรณ์ 48 ชั่วโมงข้างหน้า แต่ควรตรวจสอบสภาพฟ้าและอัปเดตพยากรณ์เป็นระยะ";return}
+ const rainAt=new Date(forecast.time[idx]),pickup=new Date(rainAt.getTime()-30*60000),p=forecast.precipitation_probability[idx]??0;
+ const fmt=d=>d.toLocaleString("th-TH",{weekday:"short",hour:"2-digit",minute:"2-digit"});
+ $("pickupAdvice").className="alertbox danger";
+ $("pickupAdvice").textContent=`คาดว่าฝนอาจเริ่มในช่วง ${fmt(rainAt)} น. (โอกาสฝน ${p}%) แนะนำเก็บผ้าภายใน ${fmt(pickup)} น. หรืออย่างช้าที่สุดก่อน ${fmt(rainAt)} น.`;
+}
+function assess(){
+ const h=current.relative_humidity_2m,r=forecast.precipitation_probability[0]??0,w=current.wind_speed_10m,s=scoreAt(h,r,w,current.weather_code),bad=r>=50||rainCodes.includes(current.weather_code);
+ $("status").textContent=bad?"เสี่ยงฝนตก":s>=65?"เหมาะกับการตาก":"ตากได้แต่ควรระวัง";
+ $("status").className="status "+(bad?"bad":s>=65?"":"warn");
+ $("adviceTitle").textContent=bad?"ควรหลีกเลี่ยงการตากกลางแจ้ง":s>=65?"สภาพอากาศค่อนข้างเหมาะ":"ผ้าอาจแห้งช้ากว่าปกติ";
+ $("adviceText").textContent=bad?"มีความเสี่ยงฝนตก ควรตากในที่มีหลังคาหรือเตรียมเก็บผ้าล่วงหน้า":s>=65?"อุณหภูมิ ความชื้น และลมอยู่ในระดับที่เอื้อต่อการตากผ้า":"ควรเพิ่มระยะเวลาตากและติดตามโอกาสฝนอย่างใกล้ชิด";
+ $("score").innerHTML=s+'<small>/ 100 คะแนน</small>';
+}
+function renderHours(){
+ const box=$("hours");box.innerHTML="";
+ for(let i=0;i<Math.min(24,forecast.time.length);i++){
+  const d=new Date(forecast.time[i]),[desc,ico]=wx(forecast.weather_code[i]),b=document.createElement("div");
+  b.className="hour";b.innerHTML=`<div class="t">${d.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})}</div><div class="ico">${ico}</div><b>${Math.round(forecast.temperature_2m[i])}°</b><div class="rain">ฝน ${forecast.precipitation_probability[i]??0}%</div>`;
+  box.append(b);
+ }
+}
+async function loadWeather(){
+ $("updated").textContent="กำลังอัปเดตข้อมูล...";
+ const params=new URLSearchParams({latitude:latitude,longitude:longitude,current:"temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m",hourly:"temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,cloud_cover",forecast_days:"2",timezone:"auto"});
+ const res=await fetch("https://api.open-meteo.com/v1/forecast?"+params);if(!res.ok)throw Error("Weather API ไม่ตอบสนอง");
+ const data=await res.json();current=data.current;forecast=data.hourly;
+ const [desc,ico]=wx(current.weather_code);
+ $("temp").textContent=Math.round(current.temperature_2m)+"°C";$("condition").textContent=desc;$("icon").textContent=ico;
+ $("humidity").textContent=Math.round(current.relative_humidity_2m)+"%";$("rain").textContent=(forecast.precipitation_probability[0]??0)+"%";$("wind").textContent=Math.round(current.wind_speed_10m)+" km/h";
+ assess();estimateDrying();findRain();renderHours();
+ $("updated").textContent="อัปเดตล่าสุด "+new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})+" · ข้อมูลพยากรณ์ 48 ชั่วโมง";
+ checkRain();
+}
+document.querySelectorAll(".fabric").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".fabric").forEach(x=>x.classList.remove("active"));btn.classList.add("active");selectedFabric=btn.dataset.fabric;estimateDrying()}));
+$("enableNotify").onclick=async()=>{if(!("Notification"in window)){$("notifyState").textContent="เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน";return}const p=await Notification.requestPermission();$("notifyState").textContent=p==="granted"?"เปิดการแจ้งเตือนแล้ว (ต้องเปิดหน้าเว็บไซต์ไว้)": "ยังไม่ได้รับอนุญาตให้ส่งการแจ้งเตือน";if(p==="granted")checkRain()};
+function checkRain(){
+ if(!("Notification"in window)||Notification.permission!=="granted"||!forecast)return;
+ const now=new Date();let idx=forecast.time.findIndex(t=>new Date(t)>now);if(idx<0)return;
+ const p=forecast.precipitation_probability[idx]??0,key=latitude+"-"+longitude+"-"+forecast.time[idx];
+ if(p>=60&&lastAlert!==key){new Notification("YES DRY: เตรียมเก็บผ้า",{body:`พิกัดนี้มีโอกาสฝนตก ${p}% ในช่วง ${new Date(forecast.time[idx]).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})} น.`});lastAlert=key}
+}
+// ขอสิทธิ์ตำแหน่งอัตโนมัติเมื่อเปิดเว็บไซต์
+// เบราว์เซอร์จะแสดงหน้าต่างขออนุญาต ผู้ใช้ยังสามารถปฏิเสธและกรอกพิกัดเองได้
+function requestLocationOnStart(){
+ if(!("geolocation" in navigator)){
+  $("locationState").textContent="อุปกรณ์/เบราว์เซอร์ไม่รองรับ GPS กรุณากรอกพิกัดเอง";
+  return;
+ }
+ $("locationState").textContent="กำลังขออนุญาตเข้าถึงตำแหน่ง...";
+ navigator.geolocation.getCurrentPosition(
+  pos=>setLocation(pos.coords.latitude,pos.coords.longitude,"ตำแหน่งปัจจุบันของคุณ"),
+  err=>{
+   const messages={
+    1:"ไม่ได้รับอนุญาตเข้าถึงตำแหน่ง กรุณาเปิด Location หรือกรอกพิกัดเอง",
+    2:"ไม่สามารถระบุตำแหน่งได้ในขณะนี้ กรุณาลองใหม่หรือกรอกพิกัดเอง",
+    3:"หมดเวลาค้นหาตำแหน่ง กรุณาลองใหม่อีกครั้ง"
+   };
+   $("locationState").textContent=messages[err.code]||"ไม่สามารถระบุตำแหน่งได้ กรุณากรอกพิกัดเอง";
+   $("place").textContent="กรุณาอนุญาตตำแหน่งหรือกรอกพิกัด";
+  },
+  {enableHighAccuracy:true,timeout:20000,maximumAge:60000}
+ );
+}
+requestLocationOnStart();
+
+setInterval(()=>{if(latitude!==null)loadWeather().catch(()=>{})},15*60*1000);
+setInterval(checkRain,5*60*1000);
+</script></body></html>
